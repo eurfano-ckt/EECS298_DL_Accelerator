@@ -141,18 +141,22 @@ def main():
 
     model = ResNet8()
     model.load_state_dict(torch.load(args.ckpt, map_location="cpu"))
-    model.eval().to(device)
+    model.eval()
+    # Fold on the CPU, always: the exported (committed) weight files must be bit-identical on every
+    # machine, with or without a GPU. The GPU copy below is only for the speed of the accuracy checks.
     params = fold_model(model)
+    model.to(device)
+    dev_params = OrderedDict((k, v.to(device)) for k, v in params.items())
 
     xte, yte = load_cifar10(train=False)
 
     # 1) folded model must match the original
     xb = to_input(xte[:1000].to(device))
     ref = model(xb)
-    fol, _ = folded_forward(params, xb)
+    fol, _ = folded_forward(dev_params, xb)
     max_diff = (ref - fol).abs().max().item()
     acc_orig = accuracy(model, xte, yte, device)
-    acc_fold = accuracy(lambda x: folded_forward(params, x)[0], xte, yte, device)
+    acc_fold = accuracy(lambda x: folded_forward(dev_params, x)[0], xte, yte, device)
     print(f"original acc={acc_orig:.4f}  folded acc={acc_fold:.4f}  max|logit diff|={max_diff:.2e}")
     assert max_diff < 1e-3, "BN folding broke the model"
 
@@ -174,9 +178,8 @@ def main():
 
     # 3) golden vectors (float32, computed on CPU for reproducibility)
     V_DIR.mkdir(parents=True, exist_ok=True)
-    cpu_params = OrderedDict((k, v.cpu()) for k, v in params.items())
     xin = to_input(xte[:args.n_golden])
-    _, acts = folded_forward(cpu_params, xin)
+    _, acts = folded_forward(params, xin)
     vec_manifest = {"n_images": args.n_golden, "dtype": "float32", "layout": "[N][C][H][W] or [N][F]",
                     "labels": yte[:args.n_golden].tolist(), "tensors": []}
     xin.numpy().astype("<f4").tofile(V_DIR / "golden_input.bin")

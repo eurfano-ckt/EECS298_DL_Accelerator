@@ -27,6 +27,7 @@ The repo is set up, and the Python reference model is trained, exported and chec
 | E4 | Same check with TF32 disabled | max logit diff 1.05e-5, acc 0.8614 = 0.8614 | worked |
 | E5 | NumPy check of the exported files | per-layer max err ≤ 8.6e-6, acc 0.8614 | worked |
 | E6 | HLS v0 C++ compiled natively (clang -O2), 10 golden images + 10k test set | per-layer max err ≤ 8.3e-6, **acc 0.8614**, ~2 min for 10k images | worked |
+| E7 | Are the exported weights identical on every machine? Compared GPU-folded (first commit) vs CPU-folded | 9,295 of 77,706 values differed (max abs diff 1.2e-7). After the fix: GPU machine and CPU-only run give the same `weights.bin` (sha256 `f8da62ed…`) | was a real problem, fixed: BN folding now always runs on the CPU |
 
 ## What worked
 - PyTorch CUDA wheels (`cu128` index) on Python 3.12/Windows.
@@ -37,11 +38,14 @@ The repo is set up, and the Python reference model is trained, exported and chec
 
 ## What didn't work (and why)
 - **TF32 on Ampere GPUs:** cuDNN runs convs in TF32 by default, so the "float32" GPU outputs had about 5e-3 error. `export.py` now turns TF32 off. Note: the accuracy in `checkpoints/resnet8_cifar10.json` (0.8613) was measured with TF32 on. The true fp32 number is **0.8614**.
+- **GPU-folded weights weren't reproducible:** folding BN on the GPU gave values a few bits different from a CPU fold, so a teammate without a GPU would have regenerated "changed" weight files. `export.py` now folds on the CPU (the GPU is only used to speed up the accuracy checks). The committed weights were regenerated once because of this. Accuracy is unchanged (0.8614).
 - **MSVC unusable:** Build Tools 2022 are installed, but the Windows SDK is missing (`crtdbg.h` not found). Switched the native build to clang from the `ziglang` pip package. It's the same compiler on every OS and needs no admin install.
 - **CIFAR-10 download** from cs.toronto.edu was very slow (~150 KB/s, ~15 min).
 
 ## Decisions made
 - **We train our own ResNet-8 in PyTorch** (MLPerf Tiny structure) instead of converting the Keras MLPerf checkpoint. This avoids TensorFlow and the Keras asymmetric 'same' padding. *It differs from the proposal ("publicly available checkpoint"); mention it in the report.* The checkpoint is committed: **don't retrain without telling the group**, because every downstream number depends on it.
+- **No matching hardware needed.** The GPU is only for training. Export, checks and the native C++ build run on any CPU, and synthesis results depend on the Vitis version, not the machine. Vitis needs x86 Windows/Linux, so Mac users need a lab machine or a teammate's PC for synthesis.
+- **Running `export.py` must not change the committed weight files.** If `git status` shows `data/weights/*` as modified after an export, something is wrong (different checkpoint or code). Don't commit them without telling the group.
 - **Input = pixel/255, no mean/std normalization.**
 - **Symmetric padding = 1** on the stride-2 3×3 convs. Shortcut = 1×1 stride-2 conv with bias, no BN.
 - **Weights:** one flat `RESNET8_PARAMS[77706]` ROM in `data/weights/resnet8_weights.h`, with `OFF_<LAYER>_{W,B}` offsets. Layouts: `[Cout][Cin][K][K]` and `[C][H][W]`.
