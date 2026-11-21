@@ -2,7 +2,7 @@
 
 **Author / driver:** Ellris (with Claude)  
 **Tools:** Python 3.12.6, PyTorch 2.11.0+cu128 (RTX 3060), NumPy 2.5.4, clang 22.1.8 (via `ziglang` 0.17.1). **Vitis HLS not installed.**  
-**Branch / commit:** `main`, first commit of the project repo
+**Branch / commit:** `main` @ `1c295e0` (initial commit) — remote: https://github.com/eurfano-ckt/EECS298_DL_Accelerator (private)
 
 ## TL;DR
 The repo is set up, and the Python reference model is trained, exported and checked: **86.14%** CIFAR-10 accuracy with 77,706 parameters after BN folding. The v0 baseline HLS C++ (float, shared conv engine) is written. Compiled as a normal program, it matches PyTorch layer by layer (max error 8e-6) and gets the same 86.14%. **Next:** install Vitis (one version for everyone), then run `vitis_hls -f hls/scripts/v0_baseline.tcl` to get the first synthesis numbers (latency, LUT/FF/DSP/BRAM).
@@ -15,6 +15,7 @@ The repo is set up, and the Python reference model is trained, exported and chec
 - [x] `python/train.py`: trained 60 epochs on GPU in 158 s → checkpoint `python/checkpoints/resnet8_cifar10.pt` (committed).
 - [x] `python/export.py`: folds BN, checks folded == original, writes `data/weights/resnet8_weights.h` (one flat ROM + `OFF_*` offsets), `weights.bin`, `manifest.json`, the golden vectors for 10 images, and the full test set as `.bin`.
 - [x] `python/verify_export.py`: an independent NumPy re-implementation that reads the exported files. Result: PASS.
+- [x] Created the private GitHub repo `eurfano-ckt/EECS298_DL_Accelerator` and pushed `main`.
 - [x] `hls/src/resnet8.{h,cpp}`: v0 baseline kernel, `hls/tb/tb_resnet8.cpp`: testbench, and the build scripts `hls/scripts/build_native.{ps1,sh}`, `v0_baseline.tcl`, `v0_baseline.cfg`.
 
 ## Experiments
@@ -51,11 +52,12 @@ The repo is set up, and the Python reference model is trained, exported and chec
 - **Vitis HLS not installed.** `v0_baseline.tcl` / `.cfg` are **untested**. The first person to run them should fix any problems and log it.
 - **Expected BRAM pressure:** float weights ≈ 304 KB (~70 BRAM36) + 3 × 64 KB buffers (~45 BRAM36) ≈ 115 of the K26's 144 BRAM36. If it doesn't fit, move the feature buffers to URAM (`BIND_STORAGE impl=uram`). Weights can't go in URAM because URAM can't be initialized from the bitstream.
 - **Co-simulation will be slow.** The baseline is roughly 12.5 M multiply-accumulates at several cycles each, so expect ~10^8 cycles. The scripts co-simulate only 1 image.
-- No GitHub remote yet. Group members still need to be added.
+- **Collaborators not added yet.** The repo is private, so Malak, Phoebe and Tanjulee need invites (their GitHub usernames are needed).
+- `gh` is installed at `C:\Program Files\GitHub CLI\gh.exe` but isn't on Git Bash's PATH; use it from PowerShell.
 - Group to confirm the clock (100 MHz) and the Vitis version.
 
 ## Next steps
-1. Create the GitHub repo, push `main`, add Malak, Phoebe and Tanjulee.
+1. Invite Malak, Phoebe and Tanjulee to the GitHub repo (Settings → Collaborators, or `gh api -X PUT repos/eurfano-ckt/EECS298_DL_Accelerator/collaborators/<username>`).
 2. Everyone: clone, `pip install -r requirements.txt` (after the CUDA torch line in the README), `python python/export.py`, `powershell -File hls/scripts/build_native.ps1` → should print PASS.
 3. Install the agreed Vitis version, run `vitis_hls -f hls/scripts/v0_baseline.tcl`, fill the `v0_baseline_float` row in `results/results.md`, and `git tag v0_baseline_float`.
 4. Start the optimization variants (v1 pipelining, v2 unrolling + partitioning, v3 line buffers, v4 fixed-point). Each gets its own script, results row and tag.
