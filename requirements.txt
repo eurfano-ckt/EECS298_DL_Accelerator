@@ -1,0 +1,7 @@
+# Tested with Python 3.12 on Windows 11 (2026-11-20).
+# Install the CUDA build of torch/torchvision first (see README); these pins then match it.
+torch==2.11.0
+torchvision==0.26.0
+numpy==2.5.4
+# clang toolchain for building the HLS C++ natively (hls/scripts/build_native.*) without Visual Studio
+ziglang==0.17.1

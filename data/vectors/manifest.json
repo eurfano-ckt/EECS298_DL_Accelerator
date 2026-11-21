@@ -1,0 +1,162 @@
+{
+  "n_images": 10,
+  "dtype": "float32",
+  "layout": "[N][C][H][W] or [N][F]",
+  "labels": [
+    3,
+    8,
+    8,
+    0,
+    6,
+    6,
+    1,
+    6,
+    3,
+    1
+  ],
+  "tensors": [
+    {
+      "name": "input",
+      "file": "golden_input.bin",
+      "shape": [
+        3,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "conv0",
+      "file": "golden_conv0.bin",
+      "shape": [
+        16,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "s1_conv1",
+      "file": "golden_s1_conv1.bin",
+      "shape": [
+        16,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "s1_conv2",
+      "file": "golden_s1_conv2.bin",
+      "shape": [
+        16,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "s1_out",
+      "file": "golden_s1_out.bin",
+      "shape": [
+        16,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "s2_conv1",
+      "file": "golden_s2_conv1.bin",
+      "shape": [
+        32,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "s2_conv2",
+      "file": "golden_s2_conv2.bin",
+      "shape": [
+        32,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "s2_short",
+      "file": "golden_s2_short.bin",
+      "shape": [
+        32,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "s2_out",
+      "file": "golden_s2_out.bin",
+      "shape": [
+        32,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "s3_conv1",
+      "file": "golden_s3_conv1.bin",
+      "shape": [
+        64,
+        8,
+        8
+      ]
+    },
+    {
+      "name": "s3_conv2",
+      "file": "golden_s3_conv2.bin",
+      "shape": [
+        64,
+        8,
+        8
+      ]
+    },
+    {
+      "name": "s3_short",
+      "file": "golden_s3_short.bin",
+      "shape": [
+        64,
+        8,
+        8
+      ]
+    },
+    {
+      "name": "s3_out",
+      "file": "golden_s3_out.bin",
+      "shape": [
+        64,
+        8,
+        8
+      ]
+    },
+    {
+      "name": "pool",
+      "file": "golden_pool.bin",
+      "shape": [
+        64
+      ]
+    },
+    {
+      "name": "logits",
+      "file": "golden_logits.bin",
+      "shape": [
+        10
+      ]
+    }
+  ],
+  "test_set": {
+    "images": "test_images_u8.bin",
+    "labels": "test_labels.bin",
+    "n": 10000,
+    "shape": [
+      3,
+      32,
+      32
+    ],
+    "dtype": "uint8",
+    "scale": "x/255"
+  }
+}

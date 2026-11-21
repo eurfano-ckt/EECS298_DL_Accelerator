@@ -1,0 +1,231 @@
+{
+  "dtype": "float32",
+  "total_floats": 77706,
+  "folded_test_accuracy": 0.8614,
+  "layers": [
+    {
+      "name": "conv0",
+      "stride": 1,
+      "padding": 1,
+      "relu": true
+    },
+    {
+      "name": "s1_conv1",
+      "stride": 1,
+      "padding": 1,
+      "relu": true
+    },
+    {
+      "name": "s1_conv2",
+      "stride": 1,
+      "padding": 1,
+      "relu": false
+    },
+    {
+      "name": "s2_conv1",
+      "stride": 2,
+      "padding": 1,
+      "relu": true
+    },
+    {
+      "name": "s2_conv2",
+      "stride": 1,
+      "padding": 1,
+      "relu": false
+    },
+    {
+      "name": "s2_short",
+      "stride": 2,
+      "padding": 0,
+      "relu": false
+    },
+    {
+      "name": "s3_conv1",
+      "stride": 2,
+      "padding": 1,
+      "relu": true
+    },
+    {
+      "name": "s3_conv2",
+      "stride": 1,
+      "padding": 1,
+      "relu": false
+    },
+    {
+      "name": "s3_short",
+      "stride": 2,
+      "padding": 0,
+      "relu": false
+    }
+  ],
+  "tensors": [
+    {
+      "name": "conv0_w",
+      "shape": [
+        16,
+        3,
+        3,
+        3
+      ],
+      "offset": 0
+    },
+    {
+      "name": "conv0_b",
+      "shape": [
+        16
+      ],
+      "offset": 432
+    },
+    {
+      "name": "s1_conv1_w",
+      "shape": [
+        16,
+        16,
+        3,
+        3
+      ],
+      "offset": 448
+    },
+    {
+      "name": "s1_conv1_b",
+      "shape": [
+        16
+      ],
+      "offset": 2752
+    },
+    {
+      "name": "s1_conv2_w",
+      "shape": [
+        16,
+        16,
+        3,
+        3
+      ],
+      "offset": 2768
+    },
+    {
+      "name": "s1_conv2_b",
+      "shape": [
+        16
+      ],
+      "offset": 5072
+    },
+    {
+      "name": "s2_conv1_w",
+      "shape": [
+        32,
+        16,
+        3,
+        3
+      ],
+      "offset": 5088
+    },
+    {
+      "name": "s2_conv1_b",
+      "shape": [
+        32
+      ],
+      "offset": 9696
+    },
+    {
+      "name": "s2_conv2_w",
+      "shape": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "offset": 9728
+    },
+    {
+      "name": "s2_conv2_b",
+      "shape": [
+        32
+      ],
+      "offset": 18944
+    },
+    {
+      "name": "s2_short_w",
+      "shape": [
+        32,
+        16,
+        1,
+        1
+      ],
+      "offset": 18976
+    },
+    {
+      "name": "s2_short_b",
+      "shape": [
+        32
+      ],
+      "offset": 19488
+    },
+    {
+      "name": "s3_conv1_w",
+      "shape": [
+        64,
+        32,
+        3,
+        3
+      ],
+      "offset": 19520
+    },
+    {
+      "name": "s3_conv1_b",
+      "shape": [
+        64
+      ],
+      "offset": 37952
+    },
+    {
+      "name": "s3_conv2_w",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "offset": 38016
+    },
+    {
+      "name": "s3_conv2_b",
+      "shape": [
+        64
+      ],
+      "offset": 74880
+    },
+    {
+      "name": "s3_short_w",
+      "shape": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "offset": 74944
+    },
+    {
+      "name": "s3_short_b",
+      "shape": [
+        64
+      ],
+      "offset": 76992
+    },
+    {
+      "name": "fc_w",
+      "shape": [
+        10,
+        64
+      ],
+      "offset": 77056
+    },
+    {
+      "name": "fc_b",
+      "shape": [
+        10
+      ],
+      "offset": 77696
+    }
+  ]
+}
