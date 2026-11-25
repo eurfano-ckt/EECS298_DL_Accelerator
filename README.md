@@ -29,9 +29,9 @@ docs/handoff/      per-session handoff logs
 |------|---------|-------|
 | Python | 3.12 | packages in `requirements.txt` |
 | PyTorch | see `requirements.txt` | CUDA build optional; CPU works but training is slower |
-| Vitis HLS | **TBD — the whole team must use the same version** | |
+| Vitis HLS | **2023.2** (everyone uses the same version) | classic Tcl flow: `vitis_hls -f hls/scripts/<variant>.tcl` |
 | Target part | `xck26-sfvc784-2LV-c` (K26 SOM on KR260) | same for every variant |
-| Clock | **TBD (proposed 100 MHz / 10 ns)** | same for every variant |
+| Clock | **100 MHz (10 ns)** | same for every variant |
 | C++ compiler (native build) | clang via `ziglang` pip package (in `requirements.txt`), or g++ | runs the HLS code outside Vitis |
 
 ## Setup
@@ -59,11 +59,13 @@ HLS code, without Vitis (fast functional check; uses the same testbench as Vitis
 powershell -File hls/scripts/build_native.ps1                 # per-layer check vs golden vectors
 powershell -File hls/scripts/build_native.ps1 --n-acc 10000   # + full CIFAR-10 accuracy (~2 min)
 ```
-HLS code, with Vitis (from the repo root):
+HLS code, with Vitis 2023.2 (from the repo root; replace `N:\Xilinx` with your install folder):
 ```powershell
-vitis_hls -f hls/scripts/v0_baseline.tcl          # classic flow: csim + csynth (STEPS env var selects steps)
+cmd /c "set STEPS=csim&& N:\Xilinx\Vitis_HLS\2023.2\bin\vitis_hls.bat -f hls/scripts/v0_baseline.tcl"
+cmd /c "set STEPS=csynth&& N:\Xilinx\Vitis_HLS\2023.2\bin\vitis_hls.bat -f hls/scripts/v0_baseline.tcl"
 ```
-For the unified flow (2024.2+), see `hls/scripts/v0_baseline.cfg`.
+`STEPS` can be any of `csim csynth cosim export` (default `csim csynth`). Output goes to `hls/build/<variant>/` (gitignored).
+`hls/scripts/v0_baseline.cfg` is for the newer unified flow (2024.2+) and is not used with 2023.2.
 
 ## Conventions
 - Activations are `[C][H][W]`, conv weights `[Cout][Cin][K][K]`, FC weights `[10][64]`, all row-major.

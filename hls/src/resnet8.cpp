@@ -9,6 +9,11 @@
 //   weights : RESNET8_PARAMS, one flat ROM (77,706 floats ≈ 304 KB) — BRAM
 //   fmaps   : 3 ping-pong buffers of FMAP_MAX floats (64 KB each)
 //   I/O     : m_axi (DDR) for input/output, s_axilite for control
+//
+// IMPORTANT: conv2d must be the ONLY function that reads RESNET8_PARAMS. Vitis HLS builds a separate
+// copy of a global ROM for every function that reads it (even through a pointer argument), and a
+// second 140-BRAM_18K copy made v0 overflow the K26 (375/288 BRAM_18K). That's why the FC layer
+// runs on conv2d as a 1x1 convolution over the pooled 64x1x1 vector.
 #include "resnet8.h"
 #include "../../data/weights/resnet8_weights.h"
 
@@ -27,11 +32,11 @@ static void conv2d(const data_t in[FMAP_MAX], data_t out[FMAP_MAX],
     const int ho = (h + 2 * pad - k) / stride + 1;
     const int wo = (w + 2 * pad - k) / stride + 1;
 CO: for (int co = 0; co < cout; co++) {
-#pragma HLS LOOP_TRIPCOUNT min=16 max=64
+#pragma HLS LOOP_TRIPCOUNT min=10 max=64
     OH: for (int oh = 0; oh < ho; oh++) {
-#pragma HLS LOOP_TRIPCOUNT min=8 max=32
+#pragma HLS LOOP_TRIPCOUNT min=1 max=32
         OW: for (int ow = 0; ow < wo; ow++) {
-#pragma HLS LOOP_TRIPCOUNT min=8 max=32
+#pragma HLS LOOP_TRIPCOUNT min=1 max=32
                 data_t acc = RESNET8_PARAMS[b_off + co];
             CI: for (int ci = 0; ci < cin; ci++) {
 #pragma HLS LOOP_TRIPCOUNT min=3 max=64
@@ -64,17 +69,12 @@ ADD: for (int i = 0; i < n; i++) {
     }
 }
 
-// Global average pool over [64][8][8] followed by the 64->10 dense layer.
-static void pool_fc(const data_t in[FMAP_MAX], data_t logits[NUM_CLASSES], data_t pooled[64]) {
+// Global average pool: [64][8][8] -> [64][1][1] (written to the start of out).
+static void avgpool(const data_t in[FMAP_MAX], data_t out[FMAP_MAX]) {
 POOL: for (int c = 0; c < 64; c++) {
         data_t s = 0;
     POOL_PX: for (int i = 0; i < 64; i++) s += in[c * 64 + i];
-        pooled[c] = s / (data_t)64;
-    }
-FC: for (int o = 0; o < NUM_CLASSES; o++) {
-        data_t acc = RESNET8_PARAMS[OFF_FC_B + o];
-    FC_IN: for (int i = 0; i < 64; i++) acc += RESNET8_PARAMS[OFF_FC_W + o * 64 + i] * pooled[i];
-        logits[o] = acc;
+        out[c] = s / (data_t)64;
     }
 }
 
@@ -84,7 +84,6 @@ void resnet8_top(const data_t *in, data_t *out) {
 #pragma HLS INTERFACE mode=s_axilite port=return
 
     static data_t X[FMAP_MAX], T[FMAP_MAX], U[FMAP_MAX];
-    data_t pooled[64], logits[NUM_CLASSES];
 
 LOAD: for (int i = 0; i < IN_SIZE; i++) X[i] = in[i];
 
@@ -108,7 +107,9 @@ LOAD: for (int i = 0; i < IN_SIZE; i++) X[i] = in[i];
     conv2d(X, T, 32, 16, 16, 64, 1, 2, 0, OFF_S3_SHORT_W, OFF_S3_SHORT_B, false);DBG("s3_short", T, 64 * 8 * 8);
     add_relu(U, T, X, 64 * 8 * 8);                                               DBG("s3_out", X, 64 * 8 * 8);
 
-    pool_fc(X, logits, pooled);                                                  DBG("pool", pooled, 64);
-                                                                                 DBG("logits", logits, NUM_CLASSES);
-STORE: for (int i = 0; i < NUM_CLASSES; i++) out[i] = logits[i];
+    // pool + FC. FC weights [10][64] = a 1x1 conv [Cout=10][Cin=64][1][1] on a 64x1x1 input.
+    avgpool(X, T);                                                               DBG("pool", T, 64);
+    conv2d(T, U, 64, 1, 1, NUM_CLASSES, 1, 1, 0, OFF_FC_W, OFF_FC_B, false);     DBG("logits", U, NUM_CLASSES);
+
+STORE: for (int i = 0; i < NUM_CLASSES; i++) out[i] = U[i];
 }
