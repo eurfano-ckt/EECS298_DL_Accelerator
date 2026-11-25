@@ -50,7 +50,7 @@ Vitis HLS 2023.2 works, and **the v0 baseline is done and fits**. It meets 100 M
 - **FC runs on the shared conv engine** as a 1×1 conv. This keeps a single weight ROM and fits the proposal's "shared compute hardware". `pool_fc` was replaced by `avgpool` + `conv2d`.
 
 ## Next steps
-1. Commit, then `git tag v0_baseline_float` on that commit, so every speedup is measured against exactly this code.
+1. ~~Commit and tag~~ **Done:** commit `1db0a7e`, annotated tag `v0_baseline_float` (pushed). Measure every speedup against this tag: `git checkout v0_baseline_float`.
 2. v1 pipelining, with this in mind: the KW loop body is 9 cycles because of a chain of loads, then fmul (3), then fadd (4) feeding the next iteration. Pipelining the inner loop in float will be limited to II≈4 by that fadd dependency. Expect roughly a 2× gain, not 9×, until the accumulation is restructured or switched to fixed-point.
 3. Teammates on Windows: install Vitis HLS 2023.2 with Zynq UltraScale+ device support, then run the commands below and expect PASS.
 
