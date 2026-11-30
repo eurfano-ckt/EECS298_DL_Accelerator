@@ -90,6 +90,14 @@ cmd /c "set STEPS=csynth cosim&& N:\Xilinx\Vitis_HLS\2023.2\bin\vitis_hls.bat -f
 
 The things to check, in order, are in `dataflow/docs/DESIGN.md` §5. The script is untested, so pragma errors on the first csynth run are possible.
 
+**After the Vitis run (Ellris), fill in every TBD.** Everything Vitis measures is still TBD on purpose:
+- Slides, `dataflow/docs/slides/resnet8_optimizations.pptx`:
+  - slide 15 "Results: hardware", df_v1 row: time/image, images/s, speedup vs v0, LUT, FF, DSP, BRAM_18K, and whether 100 MHz is met;
+  - slide 16 "Results: accuracy", the "On the FPGA (co-simulation)" line.
+- `dataflow/results/README.md`: replace the df_v1 "model only" row with the csynth/cosim numbers.
+- Time/image for the pipeline = cycles between consecutive finished images in the 2-image cosim (the interval), at 10 ns per cycle.
+- The "df mixed precision" row stays TBD until the fixed-point HLS version exists.
+
 ## How to reproduce the native results (from the repo root, after `python python/export.py`)
 ```bash
 source .venv/bin/activate

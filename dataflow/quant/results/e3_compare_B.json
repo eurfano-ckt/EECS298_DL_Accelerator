@@ -1,0 +1,35 @@
+{
+ "float_B": 0.8666,
+ "rows": [
+  {
+   "cfg": "uniform W8A8",
+   "acc_B": 0.865,
+   "bram18_min": 40.145833333333336,
+   "dsp": 43.0
+  },
+  {
+   "cfg": "uniform W7A7",
+   "acc_B": 0.8488,
+   "bram18_min": 35.143229166666664,
+   "dsp": 43.0
+  },
+  {
+   "cfg": "uniform W6A6",
+   "acc_B": 0.805,
+   "bram18_min": 30.140625,
+   "dsp": 43.0
+  },
+  {
+   "cfg": "mixed (greedy step 3)",
+   "acc_B": 0.8572,
+   "bram18_min": 32.145833333333336,
+   "dsp": 43.0
+  },
+  {
+   "cfg": "mixed (greedy step 9)",
+   "acc_B": 0.8526,
+   "bram18_min": 29.59027777777778,
+   "dsp": 43.0
+  }
+ ]
+}

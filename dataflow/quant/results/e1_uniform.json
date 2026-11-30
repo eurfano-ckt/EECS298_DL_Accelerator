@@ -1,0 +1,540 @@
+{
+ "float_acc": 0.8614,
+ "rows": [
+  {
+   "kind": "WA",
+   "bits": 16,
+   "calib": "max",
+   "acc": 0.8613,
+   "cost": {
+    "weight_kbit": 1208.75,
+    "act_kbit": 234.25,
+    "mem_kbit": 1443.0,
+    "bram18_min": 80.16666666666667,
+    "dsp": 86.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 12,
+   "calib": "max",
+   "acc": 0.8618,
+   "cost": {
+    "weight_kbit": 906.5625,
+    "act_kbit": 176.25,
+    "mem_kbit": 1082.8125,
+    "bram18_min": 60.15625,
+    "dsp": 86.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 10,
+   "calib": "max",
+   "acc": 0.8615,
+   "cost": {
+    "weight_kbit": 755.46875,
+    "act_kbit": 147.25,
+    "mem_kbit": 902.71875,
+    "bram18_min": 50.151041666666664,
+    "dsp": 86.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 8,
+   "calib": "max",
+   "acc": 0.8597,
+   "cost": {
+    "weight_kbit": 604.375,
+    "act_kbit": 118.25,
+    "mem_kbit": 722.625,
+    "bram18_min": 40.145833333333336,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 8,
+   "calib": "p99.99",
+   "acc": 0.8581,
+   "cost": {
+    "weight_kbit": 604.375,
+    "act_kbit": 118.25,
+    "mem_kbit": 722.625,
+    "bram18_min": 40.145833333333336,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 7,
+   "calib": "max",
+   "acc": 0.8467,
+   "cost": {
+    "weight_kbit": 528.828125,
+    "act_kbit": 103.75,
+    "mem_kbit": 632.578125,
+    "bram18_min": 35.143229166666664,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 7,
+   "calib": "p99.99",
+   "acc": 0.8462,
+   "cost": {
+    "weight_kbit": 528.828125,
+    "act_kbit": 103.75,
+    "mem_kbit": 632.578125,
+    "bram18_min": 35.143229166666664,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 6,
+   "calib": "max",
+   "acc": 0.7955,
+   "cost": {
+    "weight_kbit": 453.28125,
+    "act_kbit": 89.25,
+    "mem_kbit": 542.53125,
+    "bram18_min": 30.140625,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 6,
+   "calib": "p99.99",
+   "acc": 0.8004,
+   "cost": {
+    "weight_kbit": 453.28125,
+    "act_kbit": 89.25,
+    "mem_kbit": 542.53125,
+    "bram18_min": 30.140625,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 5,
+   "calib": "max",
+   "acc": 0.6378,
+   "cost": {
+    "weight_kbit": 377.734375,
+    "act_kbit": 74.75,
+    "mem_kbit": 452.484375,
+    "bram18_min": 25.138020833333332,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 5,
+   "calib": "p99.99",
+   "acc": 0.6474,
+   "cost": {
+    "weight_kbit": 377.734375,
+    "act_kbit": 74.75,
+    "mem_kbit": 452.484375,
+    "bram18_min": 25.138020833333332,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 4,
+   "calib": "max",
+   "acc": 0.168,
+   "cost": {
+    "weight_kbit": 302.1875,
+    "act_kbit": 60.25,
+    "mem_kbit": 362.4375,
+    "bram18_min": 20.135416666666668,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 4,
+   "calib": "p99.99",
+   "acc": 0.1941,
+   "cost": {
+    "weight_kbit": 302.1875,
+    "act_kbit": 60.25,
+    "mem_kbit": 362.4375,
+    "bram18_min": 20.135416666666668,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 3,
+   "calib": "max",
+   "acc": 0.1,
+   "cost": {
+    "weight_kbit": 226.640625,
+    "act_kbit": 45.75,
+    "mem_kbit": 272.390625,
+    "bram18_min": 15.1328125,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "WA",
+   "bits": 3,
+   "calib": "p99.99",
+   "acc": 0.1002,
+   "cost": {
+    "weight_kbit": 226.640625,
+    "act_kbit": 45.75,
+    "mem_kbit": 272.390625,
+    "bram18_min": 15.1328125,
+    "dsp": 43.0
+   }
+  },
+  {
+   "kind": "W",
+   "bits": 16,
+   "calib": "max",
+   "acc": 0.8613,
+   "cost": {
+    "weight_kbit": 1208.75,
+    "act_kbit": 466.25,
+    "mem_kbit": 1675.0,
+    "bram18_min": 93.05555555555556,
+    "dsp": 169.0
+   }
+  },
+  {
+   "kind": "W",
+   "bits": 12,
+   "calib": "max",
+   "acc": 0.8616,
+   "cost": {
+    "weight_kbit": 906.5625,
+    "act_kbit": 466.25,
+    "mem_kbit": 1372.8125,
+    "bram18_min": 76.26736111111111,
+    "dsp": 169.0
+   }
+  },
+  {
+   "kind": "W",
+   "bits": 10,
+   "calib": "max",
+   "acc": 0.8616,
+   "cost": {
+    "weight_kbit": 755.46875,
+    "act_kbit": 466.25,
+    "mem_kbit": 1221.71875,
+    "bram18_min": 67.87326388888889,
+    "dsp": 169.0
+   }
+  },
+  {
+   "kind": "W",
+   "bits": 8,
+   "calib": "max",
+   "acc": 0.8599,
+   "cost": {
+    "weight_kbit": 604.375,
+    "act_kbit": 466.25,
+    "mem_kbit": 1070.625,
+    "bram18_min": 59.479166666666664,
+    "dsp": 167.5
+   }
+  },
+  {
+   "kind": "W",
+   "bits": 7,
+   "calib": "max",
+   "acc": 0.847,
+   "cost": {
+    "weight_kbit": 528.828125,
+    "act_kbit": 466.25,
+    "mem_kbit": 995.078125,
+    "bram18_min": 55.28211805555556,
+    "dsp": 167.5
+   }
+  },
+  {
+   "kind": "W",
+   "bits": 6,
+   "calib": "max",
+   "acc": 0.8063,
+   "cost": {
+    "weight_kbit": 453.28125,
+    "act_kbit": 466.25,
+    "mem_kbit": 919.53125,
+    "bram18_min": 51.08506944444444,
+    "dsp": 167.5
+   }
+  },
+  {
+   "kind": "W",
+   "bits": 5,
+   "calib": "max",
+   "acc": 0.6593,
+   "cost": {
+    "weight_kbit": 377.734375,
+    "act_kbit": 466.25,
+    "mem_kbit": 843.984375,
+    "bram18_min": 46.888020833333336,
+    "dsp": 167.5
+   }
+  },
+  {
+   "kind": "W",
+   "bits": 4,
+   "calib": "max",
+   "acc": 0.2655,
+   "cost": {
+    "weight_kbit": 302.1875,
+    "act_kbit": 466.25,
+    "mem_kbit": 768.4375,
+    "bram18_min": 42.69097222222222,
+    "dsp": 167.5
+   }
+  },
+  {
+   "kind": "W",
+   "bits": 3,
+   "calib": "max",
+   "acc": 0.0847,
+   "cost": {
+    "weight_kbit": 226.640625,
+    "act_kbit": 466.25,
+    "mem_kbit": 692.890625,
+    "bram18_min": 38.493923611111114,
+    "dsp": 167.5
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 16,
+   "calib": "max",
+   "acc": 0.8614,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 234.25,
+    "mem_kbit": 2651.75,
+    "bram18_min": 147.31944444444446,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 12,
+   "calib": "max",
+   "acc": 0.8612,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 176.25,
+    "mem_kbit": 2593.75,
+    "bram18_min": 144.09722222222223,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 10,
+   "calib": "max",
+   "acc": 0.8608,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 147.25,
+    "mem_kbit": 2564.75,
+    "bram18_min": 142.48611111111111,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 8,
+   "calib": "max",
+   "acc": 0.8617,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 118.25,
+    "mem_kbit": 2535.75,
+    "bram18_min": 140.875,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 8,
+   "calib": "p99.99",
+   "acc": 0.8611,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 118.25,
+    "mem_kbit": 2535.75,
+    "bram18_min": 140.875,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 7,
+   "calib": "max",
+   "acc": 0.8601,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 103.75,
+    "mem_kbit": 2521.25,
+    "bram18_min": 140.06944444444446,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 7,
+   "calib": "p99.99",
+   "acc": 0.8611,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 103.75,
+    "mem_kbit": 2521.25,
+    "bram18_min": 140.06944444444446,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 6,
+   "calib": "max",
+   "acc": 0.8561,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 89.25,
+    "mem_kbit": 2506.75,
+    "bram18_min": 139.26388888888889,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 6,
+   "calib": "p99.99",
+   "acc": 0.86,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 89.25,
+    "mem_kbit": 2506.75,
+    "bram18_min": 139.26388888888889,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 5,
+   "calib": "max",
+   "acc": 0.8187,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 74.75,
+    "mem_kbit": 2492.25,
+    "bram18_min": 138.45833333333334,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 5,
+   "calib": "p99.99",
+   "acc": 0.8413,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 74.75,
+    "mem_kbit": 2492.25,
+    "bram18_min": 138.45833333333334,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 4,
+   "calib": "max",
+   "acc": 0.5969,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 60.25,
+    "mem_kbit": 2477.75,
+    "bram18_min": 137.65277777777777,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 4,
+   "calib": "p99.99",
+   "acc": 0.7069,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 60.25,
+    "mem_kbit": 2477.75,
+    "bram18_min": 137.65277777777777,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 3,
+   "calib": "max",
+   "acc": 0.2121,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 45.75,
+    "mem_kbit": 2463.25,
+    "bram18_min": 136.84722222222223,
+    "dsp": 430.0
+   }
+  },
+  {
+   "kind": "A",
+   "bits": 3,
+   "calib": "p99.99",
+   "acc": 0.3137,
+   "cost": {
+    "weight_kbit": 2417.5,
+    "act_kbit": 45.75,
+    "mem_kbit": 2463.25,
+    "bram18_min": 136.84722222222223,
+    "dsp": 430.0
+   }
+  }
+ ],
+ "ranges_max": {
+  "conv0": 4.144588099657468,
+  "s1_conv1": 5.127340360645625,
+  "s1_conv2": 7.1596431704847285,
+  "s1_out": 7.75295026375266,
+  "s2_conv1": 5.098371516963788,
+  "s2_conv2": 6.772617127135351,
+  "s2_short": 2.380685908570102,
+  "s2_out": 6.369474855626957,
+  "s3_conv1": 3.174124082444959,
+  "s3_conv2": 21.695450576377105,
+  "s3_short": 2.7151107950007147,
+  "s3_out": 20.879768197489476
+ },
+ "ranges_p99.99": {
+  "conv0": 2.3041035814195605,
+  "s1_conv1": 2.4750392078208807,
+  "s1_conv2": 4.118173297530638,
+  "s1_out": 3.8057114288507656,
+  "s2_conv1": 2.539022127267323,
+  "s2_conv2": 4.074371591188446,
+  "s2_short": 1.2489072117457662,
+  "s2_out": 3.255305791288146,
+  "s3_conv1": 1.7410147883611222,
+  "s3_conv2": 11.238903225274973,
+  "s3_short": 1.7479559876066773,
+  "s3_out": 10.920922924749268
+ }
+}

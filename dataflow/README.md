@@ -33,7 +33,8 @@ dataflow/
   python/     export_layers.py (weights -> df_weights.h), balance.py (cycle model + SIMD/PE search)
   scripts/    build_native.sh (g++), df_v1.tcl (Vitis 2023.2, untested)
   results/    results table for dataflow variants
-  docs/       DESIGN.md, handoff/ (this track's session logs)
+  quant/      mixed-precision fake-quantization study (qsim.py, study.py, results/*.json)
+  docs/       DESIGN.md, handoff/ (this track's session logs), slides/ (overview deck; Vitis numbers TBD)
 ```
 
 ## Commands (from the repo root)
