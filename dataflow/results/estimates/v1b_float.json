@@ -1,0 +1,81 @@
+{
+ "per_layer": {
+  "conv0": {
+   "simd": 3,
+   "pe": 1,
+   "cycles": 223232,
+   "ii": 1,
+   "dsp": 15,
+   "bram": 6
+  },
+  "s1_conv1": {
+   "simd": 8,
+   "pe": 2,
+   "cycles": 231936,
+   "ii": 1,
+   "dsp": 80,
+   "bram": 24
+  },
+  "s1_conv2": {
+   "simd": 8,
+   "pe": 2,
+   "cycles": 231936,
+   "ii": 1,
+   "dsp": 80,
+   "bram": 24
+  },
+  "s2_conv1": {
+   "simd": 2,
+   "pe": 4,
+   "cycles": 183168,
+   "ii": 1,
+   "dsp": 40,
+   "bram": 20
+  },
+  "s2_conv2": {
+   "simd": 4,
+   "pe": 4,
+   "cycles": 175872,
+   "ii": 1,
+   "dsp": 80,
+   "bram": 36
+  },
+  "s2_short": {
+   "simd": 1,
+   "pe": 1,
+   "cycles": 170240,
+   "ii": 1,
+   "dsp": 5,
+   "bram": 5
+  },
+  "s3_conv1": {
+   "simd": 1,
+   "pe": 8,
+   "cycles": 162304,
+   "ii": 1,
+   "dsp": 40,
+   "bram": 68
+  },
+  "s3_conv2": {
+   "simd": 2,
+   "pe": 8,
+   "cycles": 158432,
+   "ii": 1,
+   "dsp": 80,
+   "bram": 132
+  },
+  "s3_short": {
+   "simd": 1,
+   "pe": 1,
+   "cycles": 149056,
+   "ii": 1,
+   "dsp": 5,
+   "bram": 8
+  }
+ },
+ "interval": 231936,
+ "images_per_s": 431.1534216335541,
+ "ms": 2.31936,
+ "dsp": 436,
+ "bram18": 360
+}

@@ -9,4 +9,16 @@ one image from start to end. For the dataflow design these are different numbers
 
 | Variant (git tag) | Source of numbers | Interval (cycles/image) | Images/s | Latency (cycles) | LUT | FF | DSP | BRAM_18K | URAM | Max err vs float | Acc | Notes |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|
-| df_v1 (not tagged yet) | **model only** (`balance.py --dsp-budget 500`), not synthesized | ~208,992 | ~478 | – | – | – | ~425 (conv lanes) | ~234 + ~10 FIFO (rough) | 0 | ≤1.05e-5 (native) | **0.8614** (native, 10k) | float; functional + deadlock check pass natively; needs csynth/cosim |
+| df_v1 (tag `df_v1_float` after commit) | **csynth** 2026-11-30 (`df_v1/df_top_csynth.rpt`), no cosim yet | 371,972 (csynth 371,972–388,356; see note) | 269 | 755,532–760,140 | 60,955 | 67,071 | 256 | **352 (122%, doesn't fit)** | 0 | ≤1.05e-5 (native) | **0.8614** (native, 10k) | float; 7.30 ns est.; OG=4 layers at II=2 |
+| df_v1b | **model** (calibrated on df_v1 csynth), not synthesized | ~231,936 | ~431 | – | TBD | TBD | ~436 | ~360 (doesn't fit) | 0 | ≤1.0e-5 (native) | **0.8614** (native, 10k) | float, OG ≥ 8 config (`src/df_config_v1b.h`) |
+| df_v2 | **model** (calibrated), not synthesized | ~221,184 | ~452 | – | TBD | TBD | ~86 | **~112** | 0 | bit-exact vs qsim (10k) | **0.8494** (native, 10k) | fixed point, mixed precision, packed weights, df_v1b config |
+
+Note on csynth's min/max interval: it comes from the `READ_ROWS` tripcount guess (1–2 rows); the true value is the
+min for stride-1 layers and the max for stride-2 layers, so the slowest stage is s1_conv1 at 371,971.
+
+Estimates are in `estimates/*.json` (written by `python dataflow/python/balance.py --config v1b --precision mixed --json ...`).
+The cycle/BRAM model reproduces df_v1's csynth within 0.4 % per layer (cycles) and exactly (DSP, BRAM); its
+fixed-point constants (integer adder latency, 1 DSP per lane) are not calibrated yet.
+
+Per-module evidence for the II=2 problem: `df_v1/per_module/` (MAC-loop reports + the full `csynth.rpt` from the same run).
+MAC loop II achieved: conv0 1, s1_conv1 2, s1_conv2 2, s2_conv1 2, s2_conv2 2, s2_short 1, s3_conv1 1, s3_conv2 2, s3_short 1.

@@ -17,6 +17,9 @@ No Vitis needed. Details, decisions and dead ends: `../docs/handoff/2026-11-29_q
   - `sensitivity` (E2)
   - `greedy` (E3)
   - `compare` (E3b)
+- `export_fixed.py`: turns a config (default: the final mixed one) into the df_v2 HLS headers
+  (`src/df2_qparams.h`, `tb/df2_ref.h`) and integer references in `dataflow/build/q/`. The df_v2 C++ matches
+  `qsim.py` bit for bit on all 10k test images (accuracy 0.8494 for the mixed config).
 - `results/*.json`: raw results. The slides' charts are generated from these files.
 
 ## Data use
