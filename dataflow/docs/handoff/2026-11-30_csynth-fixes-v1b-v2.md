@@ -145,3 +145,33 @@ g++ -O1 -std=c++14 -I <clone>/include -I dataflow/native dataflow/src/df2_top.cp
 ./tb_apint data --taps dataflow/build/q/mixed_taps10.bin --logits10k dataflow/build/q/mixed_logits10k.bin --n-acc 1000
 ```
 Slides: the generator isn't in the repo (same as before). Edit the .pptx directly to fill in the TBDs.
+
+## Update: slides restructured for the 7-minute class talk
+`dataflow/docs/slides/resnet8_optimizations.pptx` is now a 13-slide story plus a Backup section (22 slides total).
+- **Names on slides** (no internal tags): Baseline = team v0 (shared engine, 32-bit float); **Dataflow** = df_v1
+  (layer pipeline, 32-bit float); **Dataflow + mixed precision** = df_v2 (4–8-bit integers per layer, plus the df_v1b lanes).
+- **Story:** ResNet-8 → Baseline → pipelining / unrolling / line buffer → Dataflow → balancing → Dataflow synthesis
+  result (336×, 122 % BRAM) → why (32-bit floats: stack 3 = 200 of 352 BRAM; float add 4 cycles → 5 layers 2× slower)
+  → not all layers equal → mixed precision → final table (all three designs) with % change.
+- The float-only lane fix (df_v1b) is no longer a main-story step: per `balance.py --config v1 --precision mixed`, an
+  integer add (1 cycle) removes the stall even with the old lanes (~216K cycles, ~463 images/s), so "fewer bits fixes
+  both problems" is accurate. df_v2 still uses the df_v1b lanes.
+- **Red** = estimates waiting on the Vitis run (constant `PEND` in the generator). Replace them after the df_v2 csynth.
+- Backup: one convolution, skip FIFO, fixed-point basics, uniform-bits curve, float lane fix, memory/packing, before → after, accuracy.
+- Note for Q&A (in the speaker notes): 8 bits everywhere would also fit (~128 BRAM, 85.97 %); mixed saves ~12 % more memory for ~1 pt.
+- Generator (not in the repo): `<scratchpad>/deck/build_story.js` = `story_blocks.js` + `assemble.py` over `build_deck_v21b.js`.
+
+## Update: df_v2 synthesized (Vitis HLS 2023.2, xck26-sfvc784-2LV-c, 10 ns), teammate run, reports in `report2/` -> copied to `dataflow/results/df_v2/`
+| | df_v1 (float) | df_v2 (mixed, csynth) | model estimate for df_v2 | change vs df_v1 |
+|---|---:|---:|---:|---:|
+| Interval (cycles) | 371,972 | **216,324** (2.16 ms, 462 img/s) | 221,184 | −42 % (+72 % img/s) |
+| Latency (cycles) | 755,532 | **469,308** (4.69 ms) | ~464K | −38 % |
+| LUT | 60,955 | **39,679** (33 %) | – | −35 % |
+| FF | 67,071 | **34,314** (14 %) | – | −49 % |
+| DSP | 256 | **53** (4 %) | ~86 | −79 % |
+| BRAM_18K | 352 (122 %) | **100** (34.7 %, fits) | ~112 | −72 % |
+| Timing est. | 7.30 ns | 7.30 ns | | |
+- Interval: csynth range 216,324–232,708 is the READ_ROWS tripcount guess again; s1_conv1 (stride 1) is the slowest stage and its true value is the min, 216,323.
+- Every conv MAC loop achieved II=1 (per-module reports). Speedup vs v0: 124,976,780 / 216,324 = 578×.
+- Not yet done: C/RTL co-simulation; did the teammate's csim pass? (ask). No board run.
+- Slides updated: 16 (memory bar 100, 8-bit marked est.), 17 (real numbers, red removed), hidden 20–22; notes + `dataflow/docs/slides/talk_script.md`.
