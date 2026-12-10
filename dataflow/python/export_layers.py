@@ -2,17 +2,17 @@
 
     python dataflow/python/export_layers.py
 
-Reads the team's committed data/weights/weights.bin + manifest.json (read-only) and only reorders
+Reads the committed data/weights/weights.bin + manifest.json (read-only) and only reorders
 values: no arithmetic. The output is bit-exact on every machine, unlike re-running python/export.py.
 The script checks this by parsing the header back and comparing bits.
 
 Why per-layer arrays: in the dataflow design every layer is its own hardware block. If they all read the
 one flat RESNET8_PARAMS ROM, Vitis would build a copy of the whole 304 KB ROM in every block
-(see results/v0_baseline_float/README.md: "only one function may read RESNET8_PARAMS").
+(see results/baseline/README.md: "only one function may read RESNET8_PARAMS").
 
 Layouts written:
   conv  DFW_<layer>[Cout][K*K][Cin]   (Cin innermost so SIMD lanes read consecutive input channels;
-                                       the team export is [Cout][Cin][K][K])
+                                       data/weights is [Cout][Cin][K][K])
   bias  DFB_<layer>[Cout]
   fc    DFW_fc[10][64], DFB_fc[10]    (unchanged)
 """

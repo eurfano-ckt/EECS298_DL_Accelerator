@@ -1,7 +1,7 @@
-# Vitis HLS 2023.2 build for any dataflow variant (same part and clock as every team variant).
-#   df_v1  : float, the config synthesized on 2026-11-30 (df_config.h)            -- same as df_v1.tcl
-#   df_v1b : float, OG >= 8 config (df_config_v1b.h): the II=2 fix
-#   df_v2  : fixed point, mixed precision (df2_qparams.h) + the df_v1b config: the memory fix
+# Vitis HLS 2023.2 build for any dataflow variant (same part and clock as the baseline).
+#   df_v1  : float, the "Dataflow" design (df_config.h)
+#   df_v1b : float, OG >= 8 config (df_config_v1b.h): the II=2 fix (not synthesized)
+#   df_v2  : fixed point, mixed precision (df2_qparams.h) + the df_v1b config: "Dataflow + MP"
 #
 # Run from the repo root:
 #   VARIANT=df_v2 STEPS="csim csynth" vitis_hls -f dataflow/scripts/df.tcl
@@ -9,7 +9,7 @@
 #   Windows: cmd /c "set VARIANT=df_v2&& set STEPS=csim csynth&& <Xilinx>\Vitis_HLS\2023.2\bin\vitis_hls.bat -f dataflow/scripts/df.tcl"
 # Output: dataflow/build/<variant>/solution/syn/report/<top>_csynth.rpt
 #
-# UNTESTED for df_v1b / df_v2 (written without Vitis). df_v1 went through csynth unchanged.
+# Reports of the synthesized designs: results/dataflow/ (df_v1), results/dataflow_mp/ (df_v2).
 
 set part   xck26-sfvc784-2LV-c
 set period 10    ;# ns -> 100 MHz

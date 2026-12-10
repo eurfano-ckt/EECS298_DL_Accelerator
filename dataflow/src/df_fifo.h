@@ -6,7 +6,7 @@
 // starves, so the add never drains the skip FIFO.
 //
 // Find the minimum depths with:   bash dataflow/scripts/build_native.sh --fifo-search
-// (exact for deadlock-freedom; see dataflow/docs/DESIGN.md). Keep a margin above the minimum: the native
+// (exact for deadlock-freedom). Keep a margin above the minimum: the native
 // model reads/writes two streams one after the other where the RTL does both in the same cycle,
 // which can need up to ~1 more slot, and deeper FIFOs also reduce stalls.
 #pragma once

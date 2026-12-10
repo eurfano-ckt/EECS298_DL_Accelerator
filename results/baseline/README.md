@@ -1,6 +1,6 @@
-# v0_baseline_float — synthesis results (Vitis HLS 2023.2, xck26-sfvc784-2LV-c, 10 ns)
+# Baseline: synthesis results (Vitis HLS 2023.2, xck26-sfvc784-2LV-c, 10 ns)
 
-Source: `hls/src/resnet8.cpp` as of the commit tagged `v0_baseline_float`, built with `hls/scripts/v0_baseline.tcl` (auto-pipelining off).
+Source: `hls/src/resnet8.cpp`, built with `hls/scripts/v0_baseline.tcl` (auto-pipelining off).
 Reports: `resnet8_top_csynth.rpt`, `conv2d_csynth.rpt` in this folder.
 
 ## Summary
@@ -16,11 +16,10 @@ Reports: `resnet8_top_csynth.rpt`, `conv2d_csynth.rpt` in this folder.
 | URAM | 0 | |
 | Accuracy | 0.8614 (native build, 10k images); csim max err ≤ 1e-5 per layer | |
 
-## History: the first synthesis didn't fit (375/288 BRAM_18K, 130%)
+## Design note: the first synthesis didn't fit (375/288 BRAM_18K, 130%)
 The 140-BRAM_18K weight ROM `RESNET8_PARAMS` was built **twice**: once in `conv2d`, and once in the top function for the FC layer.
 - Fix attempt 1, **didn't work**: passing the ROM to `conv2d`/`pool_fc` as an argument. Vitis traces the pointer back to the global array and still builds one copy per function.
 - Fix attempt 2, **worked**: run the FC layer on `conv2d` as a 1×1 convolution (Cout=10, Cin=64) over the pooled 64×1×1 vector. `conv2d` is now the only reader of the ROM, so one copy, 234 BRAM_18K. This costs ~2,600 extra cycles (FC: 8,411 vs 5,790 cycles), which is negligible.
-- **Rule for every future variant:** only one function may read `RESNET8_PARAMS`.
 
 ## Why the report's latency range is misleading
 `conv2d` is one shared function with runtime dimensions, so HLS only knows the `LOOP_TRIPCOUNT` ranges. The reported

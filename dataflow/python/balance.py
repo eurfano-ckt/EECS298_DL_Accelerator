@@ -10,8 +10,8 @@ In a dataflow design all layers run at once, so images come out every max(stage 
 search finds the smallest target T such that every layer can reach <= T cycles/image with the total DSP
 count within budget, using for each layer the cheapest (SIMD, PE) that meets T.
 
-THE NUMBERS ARE A MODEL, NOT SYNTHESIS, but since 2026-11-30 it is CALIBRATED on the df_v1 csynth report
-(dataflow/results/df_v1/df_top_csynth.rpt, Vitis HLS 2023.2, xck26, 10 ns):
+THE NUMBERS ARE A MODEL, NOT SYNTHESIS. It is CALIBRATED on the df_v1 csynth report
+(results/dataflow/df_top_csynth.rpt, Vitis HLS 2023.2, xck26, 10 ns):
   * Float accumulation: acc[og] is read again OG iterations later. csynth gave II=2 (and HLS then shared
     the fadd/fmul units, so HALF the DSPs) for every layer with OG=4, and II=1 for OG>=8. So the effective
     accumulate latency is 5..8 cycles; ACC_LAT_FLOAT=8 => the search only picks OG>=8 (or pays II=2).
@@ -21,7 +21,7 @@ THE NUMBERS ARE A MODEL, NOT SYNTHESIS, but since 2026-11-30 it is CALIBRATED on
     16Kx1). Reproduces csynth exactly for all 3x3 layers; 1x1 layers are +3 each (kept as a constant).
   * Fixed point (--precision): integer add = 1 cycle, so no OG limit; ~1 DSP per lane (upper bound: small
     multipliers may go to LUTs); per-pixel overhead assumed 29 + ceil(log2 SIMD). These fixed-point
-    numbers are NOT calibrated yet (needs the df_v2 csynth).
+    constants are not calibrated: df_v2 predicted 221,184 cycles / 86 DSP / 112 BRAM, csynth 216,324 / 53 / 100.
 """
 import argparse
 import math
@@ -178,7 +178,7 @@ def write_cfg(pick, budget, t, path):
     print(f"wrote {path.relative_to(REPO)}")
 
 
-# df_v1 csynth (dataflow/results/df_v1/df_top_csynth.rpt): per-layer interval (min, max), DSP, BRAM_18K.
+# df_v1 csynth (results/dataflow/df_top_csynth.rpt): per-layer interval (min, max), DSP, BRAM_18K.
 # csynth's min/max comes from the READ_ROWS tripcount guess (1..2 rows per output row): the true value is
 # the min for stride-1 layers and the max for stride-2 layers.
 CSYNTH_V1 = {"conv0": (223491, 226563, 15, 6), "s1_conv1": (371971, 388355, 40, 20),

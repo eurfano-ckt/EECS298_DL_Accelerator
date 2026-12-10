@@ -3,8 +3,7 @@
 // Stream format everywhere: one value per stream beat, HWC order (row by row, pixel by pixel, channel
 // innermost). Every process loops over n_images, so consecutive images overlap across the pipeline.
 //
-// Pragmas here are written for Vitis HLS 2023.2 but have NOT been through csynth yet (no Vitis on the
-// machine this was written on). See dataflow/docs/DESIGN.md, "What to check first in csynth".
+// Synthesized with Vitis HLS 2023.2; reports in results/dataflow/.
 #pragma once
 #include <hls_stream.h>
 #include "df_top.h"

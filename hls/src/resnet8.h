@@ -1,7 +1,7 @@
 // ResNet-8 accelerator — shared definitions.
 #pragma once
 
-typedef float data_t;   // v0 baseline: float. Fixed-point variants will change this typedef.
+typedef float data_t;   // baseline: 32-bit float
 
 // Network dimensions
 #define IN_C 3
