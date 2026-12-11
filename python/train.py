@@ -3,8 +3,8 @@
     python python/train.py                 # defaults: 60 epochs, SGD + cosine LR
     python python/train.py --epochs 5      # quick smoke test
 
-The committed checkpoint is the team's reference model. Retraining changes every downstream
-number (weights, golden vectors, HLS results), so only retrain deliberately and log it in the handoff doc.
+The committed checkpoint is the reference model. Retraining changes every downstream number
+(weights, golden vectors, HLS results).
 """
 import argparse
 import json

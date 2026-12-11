@@ -1,5 +1,5 @@
-# Tested with Python 3.12 on Windows 11 (2026-11-20).
-# Install the CUDA build of torch/torchvision first (see README); these pins then match it.
+# Tested with Python 3.12 (Windows 11) and 3.13 (Linux).
+# For training on an NVIDIA GPU, install the CUDA build of torch/torchvision first.
 torch==2.11.0
 torchvision==0.26.0
 numpy==2.5.4

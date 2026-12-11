@@ -6,7 +6,7 @@
   "lr": 0.1,
   "wd": 0.0005,
   "seed": 0,
-  "out": "C:\\Users\\Ellris\\Desktop\\EECS298_DL_Accelerator\\python\\checkpoints\\resnet8_cifar10.pt",
+  "out": "python/checkpoints/resnet8_cifar10.pt",
   "torch": "2.11.0+cu128",
   "train_seconds": 158.0
 }

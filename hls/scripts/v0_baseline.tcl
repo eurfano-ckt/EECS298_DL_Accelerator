@@ -1,11 +1,11 @@
 # Vitis HLS build for variant v0_baseline (float, no optimization pragmas, auto-pipelining OFF).
-# Classic Tcl flow (vitis_hls, Vitis <= 2024.x). UNTESTED: Vitis was not installed when this was written.
+# Classic Tcl flow (vitis_hls, Vitis <= 2024.x).
 #
 # Run from the repo root:
 #   vitis_hls -f hls/scripts/v0_baseline.tcl                 # csim + csynth
 #   $env:STEPS="csim csynth cosim"; vitis_hls -f hls/scripts/v0_baseline.tcl
 #
-# Output: hls/build/v0_baseline/  (gitignored). Copy the summary numbers into results/results.md.
+# Output: hls/build/v0_baseline/  (gitignored). Reports: results/baseline/.
 
 set variant  v0_baseline
 set part     xck26-sfvc784-2LV-c

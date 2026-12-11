@@ -1,73 +1,104 @@
-# ResNet-8 Accelerator on AMD Kria KR260 (Vitis HLS)
+# ResNet-8 Accelerator on the AMD Kria KR260
 
-EECS 298 group project — Malak Gamal El-Din, Phoebe Achonwa, Ellris Urfano, Tanjulee Siddique.
+EECS 298 project, UC Irvine: Malak Gamal El-Din, Phoebe Achonwa, Ellris Urfano, Tanjulee Siddique
 
-We accelerate inference for a CIFAR-10 ResNet-8 with Vitis HLS. We start from an unoptimized float HLS baseline,
-then compare pipelining, unrolling, array partitioning, line buffers and fixed-point arithmetic on
-latency and LUT/FF/DSP/BRAM usage.
+CIFAR-10 inference with ResNet-8, written in C++ for Vitis HLS. We build the same network three times for the same
+chip and clock, and compare speed, resources and accuracy:
 
-**Start here:** read the newest log in [`docs/handoff/`](docs/handoff/README.md). Every work session adds one.
+1. **Baseline:** one shared engine computes every layer, one multiply-add at a time, in 32-bit float.
+2. **Dataflow:** every layer gets its own engine, and all layers run at once, connected by FIFOs.
+3. **Dataflow + mixed precision (MP):** the same pipeline with 4 to 8-bit integers, chosen per layer.
 
-## Repository layout
+![Project overview](figures/fig_framework.png)
+
+## Results
+
+| Design | Images/s | Speedup | Latency | LUT | FF | DSP | BRAM18K | Accuracy |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Baseline | 0.8 | 1× | 1,250 ms | 4,398 | 3,158 | 12 | 234 (81%) | 86.14% |
+| Dataflow | 269 | 336× | 7.56 ms | 60,955 | 67,071 | 256 | 352 (**122%**, does not fit) | 86.14% |
+| **Dataflow + MP** | **462** | **578×** | **4.69 ms** | 39,679 | 34,314 | 53 | 100 (35%) | 84.94% |
+
+Vitis HLS 2023.2, `xck26-sfvc784-2LV-c`, 100 MHz. Speed and resources are C-synthesis estimates; the designs were
+not co-simulated or run on the board. Accuracy is measured with the HLS C++ on all 10,000 test images.
+Synthesis reports are in [`results/`](results/).
+
+| Resource use | Cycles per layer |
+|---|---|
+| ![Device utilization](figures/fig_util.png) | ![Per-layer interval](figures/fig_layers.png) |
+
+Mixed precision fixes both problems of the float pipeline: the weights now fit in BRAM, and integer accumulation
+lets the five layers that were stuck at II = 2 run at II = 1.
+
+## How it works
+
+**Model.** ResNet-8 has 77,706 parameters and needs 12.5 M multiply-adds per image.
+
+![ResNet-8](figures/fig_resnet.png)
+
+**Accelerator.** 18 processes run in parallel. Each convolution engine has a line buffer, SIMD × PE multipliers and a
+pipelined loop. The skip-connection FIFOs are sized with a deadlock test.
+
+![Dataflow architecture](figures/fig_architecture.png)
+
+**Bit widths.** Layers differ a lot in how well they tolerate few bits, so a greedy search picks the width of each one.
+
+![Quantization study](figures/fig_quant.png)
+
+## Repository
+
 ```
-python/            model definition, training, BN folding + export, NumPy check of the export
-  checkpoints/     team reference model (committed; do not retrain casually)
-data/
-  weights/         generated: resnet8_weights.h, weights.bin, manifest.json
-  vectors/         generated: per-layer outputs + CIFAR-10 test set as .bin (not committed)
-hls/
-  src/             synthesizable kernels
-  tb/              C simulation testbenches
-  ref/             plain C++ reference model (no pragmas)
-  scripts/         build scripts, one per design variant
-results/           results table + summarized synthesis reports
-docs/handoff/      per-session handoff logs
+python/      train the model, export weights and reference outputs
+data/        exported weights; reference vectors are generated here
+hls/         Baseline: kernel, testbench, build scripts
+dataflow/    Dataflow and Dataflow + MP
+  src/         HLS kernels (df_* = float, df2_* = mixed precision)
+  tb/          testbenches
+  quant/       bit-width search and fixed-point export
+  python/      per-layer weight export, cycle model for choosing SIMD × PE
+  scripts/     native build and Vitis scripts
+  native/      hls::stream replacement for building without Vitis
+results/     synthesis reports
+figures/     figures used above
 ```
 
-## Pinned tools
-| Tool | Version | Notes |
-|------|---------|-------|
-| Python | 3.12 | packages in `requirements.txt` |
-| PyTorch | see `requirements.txt` | CUDA build optional; CPU works but training is slower |
-| Vitis HLS | **2023.2** (everyone uses the same version) | classic Tcl flow: `vitis_hls -f hls/scripts/<variant>.tcl` |
-| Target part | `xck26-sfvc784-2LV-c` (K26 SOM on KR260) | same for every variant |
-| Clock | **100 MHz (10 ns)** | same for every variant |
-| C++ compiler (native build) | clang via `ziglang` pip package (in `requirements.txt`), or g++ | runs the HLS code outside Vitis |
+In the code, the designs are called `v0` (Baseline), `df_v1` (Dataflow) and `df_v2` (Dataflow + MP).
+`df_v1b` is a float version with the lane arrangement of `df_v2`; it was not synthesized.
 
-## Setup
-Windows PowerShell:
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-# CUDA build of PyTorch (NVIDIA GPU); for CPU-only drop the --index-url
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+## Run it
+
+Run everything from the repository root.
+
+**1. Setup** (Python 3.12 or newer, g++)
+```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+python python/export.py          # downloads CIFAR-10 (170 MB), writes the reference vectors
 ```
-Linux/macOS: the same, but activate with `source .venv/bin/activate`.
 
-## Workflow
-```powershell
-python python/train.py            # only to retrain (the checkpoint is already committed)
-python python/export.py           # fold BN, write data/weights/* and data/vectors/*  (run this once after cloning)
-python python/verify_export.py    # NumPy check of the export: per-layer error + accuracy
-```
-`export.py` downloads CIFAR-10 (~170 MB) into `data/cifar10/` the first time you run it. The official server
-can be slow; copying `cifar-10-python.tar.gz` from a teammate into `data/cifar10/` also works.
+The export also rewrites `data/weights/`. Values can differ from the committed ones in the last digit (about 1e-7);
+`git checkout data/weights` restores them.
 
-HLS code, without Vitis (fast functional check; uses the same testbench as Vitis csim):
-```powershell
-powershell -File hls/scripts/build_native.ps1                 # per-layer check vs golden vectors
-powershell -File hls/scripts/build_native.ps1 --n-acc 10000   # + full CIFAR-10 accuracy (~2 min)
+**2. Check the designs without Vitis**
+```bash
+bash hls/scripts/build_native.sh                          # Baseline
+VARIANT=df_v1 bash dataflow/scripts/build_native.sh       # Dataflow
+VARIANT=df_v2 bash dataflow/scripts/build_native.sh       # Dataflow + MP
 ```
-HLS code, with Vitis 2023.2 (from the repo root; replace `N:\Xilinx` with your install folder):
-```powershell
-cmd /c "set STEPS=csim&& N:\Xilinx\Vitis_HLS\2023.2\bin\vitis_hls.bat -f hls/scripts/v0_baseline.tcl"
-cmd /c "set STEPS=csynth&& N:\Xilinx\Vitis_HLS\2023.2\bin\vitis_hls.bat -f hls/scripts/v0_baseline.tcl"
-```
-`STEPS` can be any of `csim csynth cosim export` (default `csim csynth`). Output goes to `hls/build/<variant>/` (gitignored).
-`hls/scripts/v0_baseline.cfg` is for the newer unified flow (2024.2+) and is not used with 2023.2.
+Each command compares every layer with the Python reference on 10 images. Add `--n-acc 10000` to measure accuracy on
+the full test set (a few minutes).
 
-## Conventions
-- Activations are `[C][H][W]`, conv weights `[Cout][Cin][K][K]`, FC weights `[10][64]`, all row-major.
-- The model input is `pixel / 255` with no mean/std normalization.
-- Every design variant gets a build script in `hls/scripts/`, a row in `results/results.md` and a git tag.
+**3. Synthesize** (Vitis HLS 2023.2)
+```bash
+STEPS=csynth vitis_hls -f hls/scripts/v0_baseline.tcl                 # Baseline
+VARIANT=df_v1 STEPS=csynth vitis_hls -f dataflow/scripts/df.tcl       # Dataflow
+VARIANT=df_v2 STEPS=csynth vitis_hls -f dataflow/scripts/df.tcl       # Dataflow + MP
+```
+Reports go to `hls/build/` and `dataflow/build/`.
+
+**Optional**
+```bash
+python dataflow/quant/study.py all                         # repeat the bit-width study (about 15 min)
+python dataflow/python/balance.py --check-v1               # cycle model vs. synthesis
+bash dataflow/scripts/build_native.sh --fifo-search        # smallest FIFO depths without deadlock
+```
